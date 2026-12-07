@@ -1,0 +1,29 @@
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 64px 24px;
+  line-height: 1.6;
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+    margin: 32px 0 8px;
+  }
+
+  p,
+  ul {
+    margin-bottom: 12px;
+  }
+
+  ul {
+    padding-left: 20px;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+}
