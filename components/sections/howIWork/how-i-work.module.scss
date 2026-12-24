@@ -3,6 +3,7 @@
 .section {
   --w: min(33vw, 50svh);
   --spread: calc(var(--w) * 0.21);
+  --up: 0.8387;
   view-timeline-name: --how;
   color: black;
 }
@@ -34,19 +35,20 @@
   position: relative;
   width: var(--w);
   aspect-ratio: 480 / 300;
-  transform-style: preserve-3d;
-  transform: rotateX(57deg) rotateZ(-36deg);
 }
 
+// Without perspective, height above the table is just a move up the screen: sin(57deg) of it.
+// So each sheet is tilted on its own and stacked with z-index, with no shared 3D space.
 .layer {
-  --lift: calc(((var(--n) - 1) / 2 - var(--i)) * var(--spread));
   position: absolute;
   inset: 0;
-  transform-style: preserve-3d;
-  transform: translateZ(var(--lift));
+  z-index: calc(var(--n) - var(--i));
+  transform: translateY(calc((var(--i) - (var(--n) - 1) / 2) * var(--spread) * var(--up)));
 }
 
 .plane {
+  --tilt: rotateX(57deg) rotateZ(-36deg);
+  transform: var(--tilt);
   border-radius: calc(var(--w) * 0.034);
   box-shadow: calc(var(--w) * -0.03) calc(var(--w) * 0.04) calc(var(--w) * 0.07) rgba(2, 13, 31, 0.2);
 
@@ -177,13 +179,13 @@
 
 @keyframes explode {
   from {
-    transform: translateZ(calc(((var(--n) - 1) / 2 - var(--i)) * 2px));
+    transform: translateY(calc((var(--i) - (var(--n) - 1) / 2) * 1.7px));
   }
 }
 
 @keyframes lift {
   to {
-    transform: translateZ(var(--rise));
+    transform: translateY(calc(var(--rise) * var(--up) * -1)) var(--tilt);
   }
 }
 
