@@ -37,27 +37,21 @@
   &-dark {
     color: rgba(255, 255, 255, 0.4);
   }
+}
 
-  &-move-up > span {
-    transform: translate(0px, 0px) !important;
-    opacity: 1 !important;
+.char {
+  display: inline-block;
+  transition: transform 0.5s ease-in-out;
+
+  .title-hidden & {
+    transform: translateY(calc(1em + 20px));
   }
 
-}
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
 
-
-.text {
-  font-size: 1.5rem;
-  color: black;
-  text-align: center;
-  margin: 0;
-}
-
-.fade-in-char {
-  opacity: 1;
-  transform: translateY(-10px);
-  transition: all 0.5s ease-in-out;
-  will-change: transform, opacity;
-  display: inline-block !important;
-  transform: translateY(calc(1em + 20px));
+    .title-hidden & {
+      transform: none;
+    }
+  }
 }

@@ -20,8 +20,7 @@ export const formatMonth = (date?: string) => {
   return `${monthName(m)} ${yearOf(m)}`;
 };
 
-export const clamp = (v: number, min = 0, max = 1) =>
-  Math.min(max, Math.max(min, v));
+export type Timeline = ReturnType<typeof createTimeline>;
 
 /** Part of a step the current job's card rests for; the walk ends there, at today. */
 export const LAST_REST = 0.6;
@@ -58,6 +57,5 @@ export const createTimeline = (projects: Project[], today: number) => {
       while (month < starts[i]) i--;
       return projects[i];
     },
-    first: starts[0],
   };
 };

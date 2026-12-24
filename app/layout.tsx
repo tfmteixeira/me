@@ -1,29 +1,26 @@
 import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import "./globals.css";
+import { SITE_URL } from "./site";
 
 const font = Montserrat({ subsets: ["latin"] });
 
+const title = "Tiago Teixeira, Senior Frontend Engineer";
+const description =
+  "I'm a Senior Frontend Engineer located in Aveiro, Portugal. I have a passion for creating beautiful and functional web applications.";
+
 export const metadata: Metadata = {
-  title: "Hello! I am Tiago Teixeira, Senior Frontend Engineer!",
-  description:
-    "I'm a Senior Frontend Engineer located in Aveiro, Portugal. I have a passion for creating beautiful and functional web applications.",
+  metadataBase: new URL(SITE_URL),
+  title,
+  description,
   openGraph: {
-    title: "Hello! I am Tiago Teixeira, Senior Frontend Engineer!",
-    description:
-      "I'm a Senior Frontend Engineer located in Aveiro, Portugal. I have a passion for creating beautiful and functional web applications.",
+    title,
+    description,
     type: "website",
     siteName: "Tiago Teixeira",
     locale: "en_US",
-    url: "https://www.me-tiagoteixeira.dev/",
-    images: [
-      {
-        url: "https://www.me-tiagoteixeira.dev/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Tiago Teixeira",
-      },
-    ],
+    url: "/",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: title }],
   },
 };
 

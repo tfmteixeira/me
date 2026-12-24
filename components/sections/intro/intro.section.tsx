@@ -1,38 +1,43 @@
-import React, { FC } from "react";
-import { Scene } from "react-scrollmagic";
-import styles from "./intro.module.scss";
-import sharedStyles from "../../shared/components/shared.module.scss";
+"use client";
 
+import { FC, useEffect, useRef, useState } from "react";
+import sharedStyles from "../../shared/components/shared.module.scss";
+import styles from "./intro.module.scss";
+
+/** The title stays put while the memoji scrolls up through it; its two halves part to let it by. */
 export const IntroSection: FC = () => {
+  const start = useRef<HTMLDivElement>(null);
+  const [parted, setParted] = useState(false);
+
+  useEffect(() => {
+    if (!start.current) return;
+    const observer = new IntersectionObserver(([entry]) =>
+      setParted(!entry.isIntersecting)
+    );
+    observer.observe(start.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
       className={`${sharedStyles["section-container"]} ${sharedStyles["section-container-light"]}`}
     >
-      <Scene pin>
-        <section id="trigger" className={styles["intro-container"]}>
-          <h1
-            className={styles["title-container"]}
-            aria-label="Hi there! I am Tiago, Frontend Engineer"
-          >
-            <span className={styles["left-title"]}>
-              <span className={styles["lead"]}>Hi there!</span>
-              <span>Frontend</span>
-            </span>
-            <Scene
-              duration={"10%"}
-              classToggle={styles["grow"]}
-              triggerElement="#trigger"
-            >
-              <span className={styles["moving-space"]}></span>
-            </Scene>
-            <span className={styles["right-title"]}>
-              <span className={styles["lead"]}>I am Tiago, </span>
-              <span>Engineer</span>
-            </span>
-          </h1>
-        </section>
-      </Scene>
-      <img src="/assets/memoji-mac.png" alt="" className={styles["memoji"]} />
+      <div ref={start} className={styles.start} />
+      <div className={styles["intro-container"]}>
+        <h1 className={`${styles.title} ${parted ? styles.parted : ""}`}>
+          <span className={`${styles.lead} ${styles.left}`}>Hi there!</span>{" "}
+          <span className={`${styles.lead} ${styles.right}`}>I am Tiago,</span>{" "}
+          <span className={styles.left}>Frontend</span>{" "}
+          <span className={styles.right}>Engineer</span>
+        </h1>
+      </div>
+      <img
+        src="/assets/memoji-mac.png"
+        alt=""
+        width={369}
+        height={361}
+        className={styles.memoji}
+      />
     </section>
   );
 };

@@ -1,68 +1,57 @@
+"use client";
+
 import { FC, useRef } from "react";
-import { Scene } from "react-scrollmagic";
-import Sequence from "./components/sequence.component";
-import { TitleSection } from "@/components/shared/components/title-section.component";
-import styles from "./education.module.scss";
+import { TitleSection } from "../../shared/components/title-section.component";
 import sharedStyles from "../../shared/components/shared.module.scss";
+import styles from "./education.module.scss";
+import { useBook } from "./use-book.hook";
 
 export const EducationSection: FC = () => {
-  const ref = useRef<HTMLSpanElement>(null);
+  const section = useRef<HTMLElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  useBook(section, canvas);
 
   return (
     <section
-      className={`${sharedStyles["section-container"]} ${sharedStyles["section-container-dark"]}`}
+      ref={section}
+      className={`${sharedStyles["section-container"]} ${sharedStyles["section-container-dark"]} ${styles.section}`}
     >
-      <Scene pin duration="200%" triggerHook="onLeave">
-        {(progress: any) => (
-          <div className={styles["scroll-wrapper"]}>
-            <div className={styles["background-container"]}>
-              <Sequence ref={ref} progress={progress} />
-              <div className={styles["filter-layer"]} />
+      <div className={styles.stage}>
+        <canvas
+          ref={canvas}
+          width={1280}
+          height={720}
+          className={styles.book}
+          aria-hidden="true"
+        />
+        <div className={styles["filter-layer"]} />
+        <div className={styles["content-container"]}>
+          <TitleSection title="Education" theme="dark" />
+          <div className={styles["roll-down-container"]}>
+            <div className={styles["list-container"]}>
+              <p className={styles["text"]}>
+                Bachelor’s degree in Computer Engineering
+              </p>
+              <p className={styles["middle-note"]}>and</p>
+              <div className={styles["text-with-footnote-container"]}>
+                <p className={styles["text"]}>
+                  Master’s degree in Computer Engineering
+                </p>
+                <p className={styles["footnote"]}>
+                  (with Curricular Internship at Siemens)
+                </p>
+              </div>
             </div>
-            <div className={styles["content-container"]}>
-              <TitleSection title="Education" theme="dark" />
-              <div
-                className={styles["roll-down-container"]}
-                style={{
-                  maskSize: `100% ${progress * 200}%`,
-                  WebkitMaskSize: `100% ${progress * 200}%`,
-                }}
-              >
-                <div className={styles["list-container"]}>
-                  <p className={styles["text"]}>
-                    Bachelor’s degree in Computer Engineering
-                  </p>
-                  <p className={styles["middle-note"]}>and</p>
-                  <div className={styles["text-with-footnote-container"]}>
-                    <p className={styles["text"]}>
-                      Master's degree in Computer Engineering
-                    </p>
-                    <p className={styles["footnote"]}>
-                      (with Curricular Internship at Siemens)
-                    </p>
-                  </div>
-                </div>
-                <div className={styles["text-with-footnote-container"]}>
-                  <p
-                    className={styles["middle-note"]}
-                    style={{ marginBottom: "8px" }}
-                  >
-                    At:
-                  </p>
-                  <div className={styles["icon-text-container"]}>
-                    <img
-                      width={"32px"}
-                      src={"/assets/ua.png"}
-                      alt="University de Aveiro"
-                    />
-                    <p className={styles["text"]}>Universidade de Aveiro</p>
-                  </div>
-                </div>
+            <div className={styles["text-with-footnote-container"]}>
+              <p className={`${styles["middle-note"]} ${styles.at}`}>At:</p>
+              <div className={styles["icon-text-container"]}>
+                <img src="/assets/ua.png" alt="" width={32} height={35} loading="lazy" />
+                <p className={styles["text"]}>Universidade de Aveiro</p>
               </div>
             </div>
           </div>
-        )}
-      </Scene>
+        </div>
+      </div>
     </section>
   );
 };

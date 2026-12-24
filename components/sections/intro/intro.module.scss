@@ -1,74 +1,67 @@
+.start {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 10vh;
+}
+
+// fixed: the sections that follow scroll over it
 .intro-container {
+  position: fixed;
+  top: 0;
+  left: 0;
   height: 100vh;
   width: 100vw;
-  text-align: center;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  position: relative;
 
   @media (max-width: 734px) {
     justify-content: flex-start;
   }
-
-  span {
-    overflow: visible;
-    font-size: 80px;
-    @media (max-width: 1068px) {
-      font-size: 64px;
-    }
-    @media (max-width: 734px) {
-      font-size: 28px;
-    }
-  }
 }
 
-.title-container {
-  font-weight: inherit;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
+.title {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 0.05fr minmax(0, 1fr);
+  transition: grid-template-columns 0.5s ease-in-out;
   color: black;
+  font-size: 80px;
+  font-weight: inherit;
+
+  @media (max-width: 1068px) {
+    font-size: 64px;
+  }
 
   @media (max-width: 734px) {
+    font-size: 28px;
     margin-top: 30vh;
+    grid-template-columns: minmax(0, 1fr) 0.02fr minmax(0, 1fr);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 }
 
-.left-title,
-.right-title {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+.parted {
+  @media (min-width: 735px) {
+    grid-template-columns: minmax(0, 1fr) 0.4fr minmax(0, 1fr);
+  }
 }
 
-.left-title {
-  align-items: flex-end;
-}
-
-.right-title {
-  align-items: flex-start;
-}
-
-.intro-container .lead {
+.lead {
   font-size: 18px;
 }
 
-.moving-space {
-  flex: 0.4;
-  transition: all 0.5s ease-in-out;
-  @media (max-width: 734px) {
-    flex: 0.02;
-  }
+.left {
+  grid-column: 1;
+  justify-self: end;
 }
 
-.grow {
-  flex: 0.05;
-  @media (max-width: 734px) {
-    flex: 0.02;
-  }
+.right {
+  grid-column: 3;
+  justify-self: start;
 }
 
 .memoji {
@@ -77,6 +70,7 @@
   left: 50%;
   transform: translate(-50%, 0);
   width: 20%;
+  height: auto;
   @media (max-width: 734px) {
     width: 70%;
   }

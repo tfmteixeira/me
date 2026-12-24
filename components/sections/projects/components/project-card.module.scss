@@ -7,13 +7,6 @@
   border-radius: 1rem;
   box-shadow: 0 1.5rem 3rem -1.5rem rgba(0, 0, 0, 0.35);
 
-  // earlier projects are nearer, so they sit in front
-  @for $i from 1 through 12 {
-    &:nth-child(#{$i}) {
-      z-index: #{13 - $i};
-    }
-  }
-
   :global([data-live]) & {
     position: absolute;
     top: 0;

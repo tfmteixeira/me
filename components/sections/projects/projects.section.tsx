@@ -1,3 +1,5 @@
+"use client";
+
 import { CSSProperties, FC, useRef } from "react";
 import { TitleSection } from "../../shared/components/title-section.component";
 import sharedStyles from "../../shared/components/shared.module.scss";
@@ -11,7 +13,7 @@ export const ProjectsSection: FC = () => {
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const date = useRef<HTMLDivElement>(null);
-  useWalk({ section, stage, canvas, date }, PROJECTS, "data-live");
+  useWalk({ section, stage, canvas, date }, PROJECTS);
 
   return (
     <section
@@ -27,8 +29,9 @@ export const ProjectsSection: FC = () => {
           <span />
         </div>
         <ol className={styles.cards}>
-          {PROJECTS.map((project) => (
-            <ProjectCard key={project.title} project={project} />
+          {PROJECTS.map((project, i) => (
+            // earlier projects are nearer, so they sit in front
+            <ProjectCard key={project.title} project={project} zIndex={PROJECTS.length - i} />
           ))}
         </ol>
       </div>

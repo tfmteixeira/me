@@ -1,15 +1,24 @@
-.background-container {
-  position: absolute;
-  height: 100vh;
-  width: 100vw;
-  top: 0;
-  left: 0;
+// the stage stays on screen for two screens of scroll while the book opens
+.section {
+  height: 300vh;
+
+  @media (prefers-reduced-motion: reduce) {
+    height: 100vh;
+  }
 }
 
-.scroll-wrapper {
-  position: relative;
+.stage {
+  position: sticky;
+  top: 0;
   height: 100vh;
-  inset: 0 auto auto 0 !important;
+}
+
+.book {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .filter-layer {
@@ -29,32 +38,15 @@
   align-items: flex-start;
   width: 100vw;
   height: 100%;
-
-  .appear {
-    opacity: 1;
-  }
 }
 
 .roll-down-container {
-  mask-image: linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 1),
-      rgba(0, 0, 0, 0)
-    ),
-    linear-gradient(to bottom, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
-  mask-size: 100% 200%;
+  // twice: the two layers add up, so the fade stays bright for longer
+  mask-image: linear-gradient(black, transparent),
+    linear-gradient(black, transparent);
+  mask-size: 100% calc(var(--progress, 1) * 200%);
   mask-repeat: no-repeat;
   mask-position: top;
-
-  -webkit-mask-image: linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 1),
-      rgba(0, 0, 0, 0)
-    ),
-    linear-gradient(to bottom, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
-  -webkit-mask-size: 100% 200%;
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-position: top;
 
   display: flex;
   flex-direction: column;
@@ -114,6 +106,10 @@
   @media (max-width: 734px) {
     margin: 0;
   }
+}
+
+.at {
+  margin-bottom: 8px;
 }
 
 .text-with-footnote-container {

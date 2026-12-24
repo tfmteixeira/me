@@ -35,6 +35,6 @@ export const FooterSection: FC = () => (
         Buy me a coffee
       </a>
     </p>
-    <img src="/assets/memoji-mac.png" alt="" className={styles.memoji} />
+    <img src="/assets/memoji-mac.png" alt="" width={369} height={361} loading="lazy" className={styles.memoji} />
   </footer>
 );
