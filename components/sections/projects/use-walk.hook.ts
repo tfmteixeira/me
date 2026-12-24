@@ -59,9 +59,6 @@ export const useWalk = (
         card.style.opacity = opacity.toFixed(3);
       });
 
-      // the current job is on screen: nothing left to jump to
-      root.toggleAttribute("data-arrived", step > projects.length - 1.3);
-
       const month = Math.min(today, Math.floor(timeline.monthAt(step) + 0.05));
       const { x, y } = scene.here;
       monthEl.textContent = monthName(month);
@@ -126,7 +123,6 @@ export const useWalk = (
       window.removeEventListener("scroll", wake);
       reduced.removeEventListener("change", setMode);
       root.removeAttribute("data-live");
-      root.removeAttribute("data-arrived");
     };
   }, [section, stage, canvas, date, projects]);
 };
