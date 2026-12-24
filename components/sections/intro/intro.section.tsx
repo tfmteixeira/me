@@ -27,8 +27,8 @@ export const IntroSection: FC = () => {
         <h1 className={`${styles.title} ${parted ? styles.parted : ""}`}>
           <span className={`${styles.lead} ${styles.left}`}>Hi there!</span>{" "}
           <span className={`${styles.lead} ${styles.right}`}>I am Tiago,</span>{" "}
-          <span className={styles.left}>Frontend</span>{" "}
-          <span className={styles.right}>Engineer</span>
+          <span className={`${styles.word} ${styles.left}`}>Frontend</span>{" "}
+          <span className={`${styles.word} ${styles.right}`}>Engineer</span>
         </h1>
       </div>
       <img
@@ -38,6 +38,11 @@ export const IntroSection: FC = () => {
         height={361}
         className={styles.memoji}
       />
+      <a href="#about" className={styles.cue} aria-label="Go to About me">
+        <svg width="20" height="28" viewBox="0 0 20 28" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M10 1v26M1 18l9 9 9-9" />
+        </svg>
+      </a>
     </section>
   );
 };

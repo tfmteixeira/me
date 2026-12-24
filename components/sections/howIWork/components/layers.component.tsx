@@ -76,9 +76,9 @@ export const AgentsLayer = () => (
     <rect x="150" y="34" width="298" height="50" rx="14" fill="#23385f" />
     <text x="170" y="66" fontSize="18" fill="#ffffff">Make the title open on scroll</text>
     <g fontFamily={MONO} fontSize="17" fill="#a9b8d3">
-      <circle cx="40" cy="117" r="5" fill="#e5383b" />
+      <circle cx="40" cy="117" r="5" fill="#3ecf8e" />
       <text x="58" y="123">reading intro.section</text>
-      <circle cx="40" cy="151" r="5" fill="#e5383b" />
+      <circle cx="40" cy="151" r="5" fill="#3ecf8e" />
       <text x="58" y="157">4 checks passed</text>
     </g>
     <rect x="150" y="190" width="298" height="76" rx="14" fill="#23385f" />

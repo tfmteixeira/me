@@ -22,7 +22,7 @@ export const PROJECTS: Project[] = [
     endDate: "2018-07",
     companyName: "Siemens",
     companyLogo: "/assets/siemens.png",
-    color: "#009999",
+    color: "#007f7f",
   },
   {
     title: "Vodafone TV",

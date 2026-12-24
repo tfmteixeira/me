@@ -23,6 +23,9 @@ export const ProjectsSection: FC = () => {
     >
       <div ref={stage} className={styles.stage}>
         <TitleSection title="Projects" theme="light" />
+        <a href="#today" className={styles.jump}>
+          Jump to today
+        </a>
         <canvas ref={canvas} className={styles.road} aria-hidden="true" />
         <div ref={date} className={styles.date} aria-hidden="true">
           <span />
@@ -35,6 +38,7 @@ export const ProjectsSection: FC = () => {
           ))}
         </ol>
       </div>
+      <span id="today" className={styles.today} />
     </section>
   );
 };

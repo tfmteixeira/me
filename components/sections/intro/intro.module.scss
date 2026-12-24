@@ -34,9 +34,11 @@
   }
 
   @media (max-width: 734px) {
-    font-size: 28px;
-    margin-top: 30vh;
-    grid-template-columns: minmax(0, 1fr) 0.02fr minmax(0, 1fr);
+    display: block;
+    margin-top: 26vh;
+    font-size: min(17vw, 10vh);
+    line-height: 1.05;
+    text-align: center;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -64,6 +66,13 @@
   justify-self: start;
 }
 
+.word {
+  @media (max-width: 734px) {
+    display: block;
+    justify-self: auto; // it applies to blocks too, and would send each word to its side
+  }
+}
+
 .memoji {
   position: absolute;
   bottom: 0;
@@ -72,6 +81,40 @@
   width: 20%;
   height: auto;
   @media (max-width: 734px) {
-    width: 70%;
+    width: min(70%, 44vh);
+  }
+}
+
+// beside the memoji, on the margin where the text of the next sections starts
+.cue {
+  position: absolute;
+  bottom: 1.5rem;
+  left: calc(var(--gutter) - 0.75rem);
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  color: black;
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    border-radius: 50%;
+  }
+
+  // three nods, then still
+  @media (prefers-reduced-motion: no-preference) {
+    svg {
+      animation: nod 1.6s ease-in-out 1s 3;
+    }
+  }
+
+  @media (max-width: 734px) {
+    bottom: 0.5rem;
+  }
+}
+
+@keyframes nod {
+  50% {
+    transform: translateY(0.5rem);
   }
 }

@@ -4,6 +4,48 @@
   position: relative;
 }
 
+// the last screen of the section, where the current job is
+.today {
+  position: absolute;
+  bottom: 0;
+  height: 100vh;
+  height: 100svh;
+}
+
+.jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 var(--gutter) 2rem;
+  padding: 0.75rem 0;
+  color: black;
+  font-size: 1.125rem;
+  text-decoration: underline 1px rgba(0, 0, 0, 0.35);
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 0.2s, opacity 0.3s, visibility 0.3s;
+
+  // the mark that stands for "here" on the road
+  &::before {
+    content: "";
+    width: 1.1rem;
+    height: 0.6rem;
+    margin-left: 0.35rem; // its halo
+    border-radius: 50%;
+    background: #e5383b;
+    box-shadow: 0 0 0 0.35rem rgba(229, 56, 59, 0.16);
+  }
+
+  &:hover,
+  &:focus-visible {
+    text-decoration-color: currentColor;
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 0.3em;
+  }
+}
+
 .road,
 .date {
   display: none;
@@ -29,6 +71,24 @@
     height: 100vh;
     height: 100svh;
     overflow: hidden;
+  }
+
+  .jump {
+    position: absolute;
+    top: 14vw;
+    left: 0;
+    z-index: 10; // over the cards
+
+    @media (min-width: 900px), (max-height: 500px) {
+      top: 4vw;
+      left: auto;
+      right: 0;
+    }
+  }
+
+  &[data-arrived] .jump {
+    opacity: 0;
+    visibility: hidden;
   }
 
   .road {

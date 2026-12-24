@@ -1,6 +1,6 @@
-// the stage stays on screen for two screens of scroll while the book opens
+// the stage stays on screen for one screen of scroll while the book opens
 .section {
-  height: 300vh;
+  height: 200vh;
 
   @media (prefers-reduced-motion: reduce) {
     height: 100vh;

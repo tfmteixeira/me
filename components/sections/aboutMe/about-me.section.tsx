@@ -5,6 +5,7 @@ import styles from "./about-me.module.scss";
 
 export const AboutMeSection: FC = () => (
   <section
+    id="about"
     className={`${sharedStyles["section-container"]} ${sharedStyles["section-container-dark"]}`}
   >
     <TitleSection title="About me" theme="dark" />
