@@ -1,18 +1,104 @@
-.footer-container {
-    background: rgb(87 87 87);
-    margin-top: 230px;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    color: white;
-    padding: 8px;
-    position: relative;
-    height: 50px;
+// The page closes the way it opens: a full screen, with the memoji back at the laptop.
+.footer {
+  color: white;
+  overflow: clip;
+  view-timeline-name: --footer;
+
+  a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: rgba(255, 255, 255, 0.35);
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 0.2s;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration-color: white;
+    }
+
+    &:focus-visible {
+      outline: 2px solid white;
+      outline-offset: 0.3em;
+    }
+  }
 }
 
-.footer-text {
-    font-size: 14px;
-    flex: 1;
-    text-align: center;
+.contacts {
+  width: 100%;
+  margin-top: clamp(0rem, 6vh, 4rem);
+  padding: 0 clamp(1.25rem, 4.5vw, 4.5rem);
+  position: relative;
+  z-index: 1;
+}
+
+.email {
+  font-size: clamp(1.2rem, 3.6vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.3;
+}
+
+.profiles {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
+  margin-top: 1.75rem;
+  font-size: clamp(1.125rem, 1.7vw, 1.6rem);
+  font-weight: 300;
+
+  a {
+    display: inline-block;
+    padding: 0.4rem 0;
+  }
+}
+
+.credit {
+  width: 100%;
+  margin-top: auto;
+  padding: 2rem clamp(1.25rem, 4.5vw, 4.5rem);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+  position: relative;
+  z-index: 1;
+}
+
+.memoji {
+  position: absolute;
+  bottom: 0;
+  right: 4vw;
+  width: min(30vw, 52vh);
+}
+
+@media (max-width: 734px) {
+  .credit {
+    margin-top: 2rem;
+    // room for the memoji under the text
+    padding-bottom: calc(68vw + 2rem);
+  }
+
+  .memoji {
+    right: 50%;
+    width: 70vw;
+    transform: translateX(50%);
+  }
+}
+
+// peeks up as the section arrives
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .memoji {
+      animation-name: peek;
+      animation-timing-function: ease-out;
+      animation-fill-mode: both;
+      animation-timeline: --footer;
+      animation-range: entry 55% entry 100%;
+    }
+  }
+}
+
+@keyframes peek {
+  from {
+    translate: 0 100%;
+  }
 }

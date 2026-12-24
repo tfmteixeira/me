@@ -1,98 +1,76 @@
-.project-card-container {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 1.2rem;
-  background: white;
-  border-radius: 1rem;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  transition: all 1s ease;
-  position: absolute;
-  max-width: 40%;
-
-  &.past {
-    box-shadow: none;
-    opacity: 0.65;
-  }
-
-  &.active {
-    box-shadow: 0 0 1rem 0 rgba(0, 0, 0, 0.1);
-  }
-
-  &:nth-child(odd) {
-    align-self: flex-start;
-    left: 5%;
-  }
-
-  &:nth-child(even) {
-    align-self: flex-end;
-    right: 5%;
-  }
-
-  &:nth-of-type(4n-2) {
-    left: 7%;
-  }
-
-  &:nth-of-type(4n-1) {
-    right: 7%;
-  }
-
-  @media (max-width: 1024px) {
-    background: rgba(255, 255, 255, 0.7);
-    max-width: 90%;
-    align-self: center;
-    left: 0 !important;
-    right: 0 !important;
-    top: 20% !important;
-    margin: auto;
-    transform: translateY(-50%);
-  }
-}
-
-.project-title {
+.card {
+  position: relative;
+  padding: 1.75rem;
   color: black;
-  font-size: 1.5rem;
-  font-weight: 600;
-  margin: 0;
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 1rem;
+  box-shadow: 0 1.5rem 3rem -1.5rem rgba(0, 0, 0, 0.35);
 
-  @media (max-height: 824px) and (min-width: 1025px) {
-    font-size: 1rem;
+  // earlier projects are nearer, so they sit in front
+  @for $i from 1 through 12 {
+    &:nth-child(#{$i}) {
+      z-index: #{13 - $i};
+    }
+  }
+
+  :global([data-live]) & {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: min(38rem, 43vw);
+    will-change: transform, opacity;
+
+    @media (max-width: 899px) {
+      width: min(34rem, 88vw);
+      padding: 1.25rem;
+    }
   }
 }
 
-.project-date,
-.project-description,
-.project-stack {
-  font-size: 1rem;
-  font-weight: 400;
-  margin: 0;
-  padding: 8px 0;
+// the job he has now: the dark of the other sections
+.current {
+  color: white;
+  background: linear-gradient(#0a1c3d, #020d1f);
+  border-color: transparent;
+
+  .logo {
+    filter: brightness(0) invert(1);
+  }
 }
 
-.project-date {
-  color: rgba(0, 0, 0, 0.5);
-}
-
-.project-description {
-  color: rgba(0, 0, 0, 0.8);
-}
-
-.project-stack {
-  color: rgba(0, 0, 0, 0.5);
-}
-
-.project-company {
-  position: absolute;
-  top: 0;
-  right: 0;
-  display: flex;
-  align-items: center;
-  padding: 8px;
-}
-
-.company-logo {
-  height: 24px;
+.logo {
+  display: block;
+  height: 2rem;
+  max-width: 8rem;
   object-fit: contain;
-  max-width: 40px;
-  margin-left: 8px;
+  object-position: left;
+  margin-bottom: 1.25rem;
+}
+
+.title {
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.date {
+  margin-top: 0.4rem;
+  color: var(--company);
+  font-weight: 500;
+
+  .current & {
+    color: rgba(255, 255, 255, 0.75);
+  }
+}
+
+.description {
+  margin-top: 1rem;
+  line-height: 1.5;
+}
+
+.stack {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  opacity: 0.68;
 }

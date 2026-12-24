@@ -30,7 +30,7 @@ export const AboutMeSection: FC = () => {
             Hi! 👋
             <br />
             <br />
-            I&apos;m Tiago Teixeira, I&apos;m a Web Frontend Developer located
+            I&apos;m Tiago Teixeira, I&apos;m a Senior Frontend Engineer located
             in Aveiro, Portugal. I have a passion for creating beautiful and
             functional web applications.
             <br />

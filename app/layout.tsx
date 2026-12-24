@@ -5,13 +5,13 @@ import "./globals.css";
 const font = Montserrat({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Hello! I am Tiago Teixeira, Frontend Developer!",
+  title: "Hello! I am Tiago Teixeira, Senior Frontend Engineer!",
   description:
-    "I'm a Web Frontend Developer located in Aveiro, Portugal. I have a passion for creating beautiful and functional web applications.",
+    "I'm a Senior Frontend Engineer located in Aveiro, Portugal. I have a passion for creating beautiful and functional web applications.",
   openGraph: {
-    title: "Hello! I am Tiago Teixeira, Frontend Developer!",
+    title: "Hello! I am Tiago Teixeira, Senior Frontend Engineer!",
     description:
-      "I'm a Web Frontend Developer located in Aveiro, Portugal. I have a passion for creating beautiful and functional web applications.",
+      "I'm a Senior Frontend Engineer located in Aveiro, Portugal. I have a passion for creating beautiful and functional web applications.",
     type: "website",
     siteName: "Tiago Teixeira",
     locale: "en_US",

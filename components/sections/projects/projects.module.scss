@@ -1,23 +1,74 @@
-.scroll-wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    inset: 0 auto auto 0 !important;
-    width: 100vw;
+// Without JS or under reduced motion this is a plain list; the hook sets [data-live] to turn it into a walk.
+.stage {
+  width: 100%;
+  position: relative;
+}
+
+.road,
+.date {
+  display: none;
+}
+
+.cards {
+  list-style: none;
+  display: grid;
+  gap: 1.5rem;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 6rem;
+}
+
+.section[data-live] {
+  // one screen plus half a screen of scroll per project
+  height: calc(100vh + var(--steps) * 50vh);
+  height: calc(100svh + var(--steps) * 50svh);
+
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
   }
-  
-  .scroll-wrapper-inner {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    max-width: 2000px;
-    width: 100%;
-  }
-  
-  .scroll-wrapper-inner > p {
+
+  .road {
+    display: block;
     position: absolute;
-    margin: auto;
+    inset: 0;
+    width: 100%;
+    height: 100%;
   }
-  
+
+  .date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: black;
+    line-height: 1;
+    white-space: nowrap;
+    will-change: transform;
+
+    span:first-child {
+      font-size: clamp(1rem, 1.6vw, 1.5rem);
+    }
+
+    span:last-child {
+      font-size: clamp(3rem, min(8vw, 13vh), 7.5rem);
+      font-weight: 200;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .cards {
+    display: block;
+    position: absolute;
+    inset: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+}

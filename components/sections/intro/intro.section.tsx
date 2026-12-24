@@ -10,26 +10,29 @@ export const IntroSection: FC = () => {
     >
       <Scene pin>
         <section id="trigger" className={styles["intro-container"]}>
-          <div className={styles["title-container"]}>
-            <div className={styles["left-title"]}>
-              <span style={{ fontSize: "18px" }}>Hi there!</span>
+          <h1
+            className={styles["title-container"]}
+            aria-label="Hi there! I am Tiago, Frontend Engineer"
+          >
+            <span className={styles["left-title"]}>
+              <span className={styles["lead"]}>Hi there!</span>
               <span>Frontend</span>
-            </div>
+            </span>
             <Scene
               duration={"10%"}
               classToggle={styles["grow"]}
               triggerElement="#trigger"
             >
-              <div className={styles["moving-space"]}></div>
+              <span className={styles["moving-space"]}></span>
             </Scene>
-            <div className={styles["right-title"]}>
-              <span style={{ fontSize: "18px" }}>I am Tiago, </span>
-              <span>Developer</span>
-            </div>
-          </div>
+            <span className={styles["right-title"]}>
+              <span className={styles["lead"]}>I am Tiago, </span>
+              <span>Engineer</span>
+            </span>
+          </h1>
         </section>
       </Scene>
-      <img src="/assets/memoji-mac.png" className={styles["memoji"]} />
+      <img src="/assets/memoji-mac.png" alt="" className={styles["memoji"]} />
     </section>
   );
 };

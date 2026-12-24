@@ -25,7 +25,9 @@
   font-weight: 100;
   margin: 0;
   line-height: 0.8;
-  margin-bottom: 64px;
+  // room for the tails of y and j, which overflow would cut
+  padding-bottom: 0.16em;
+  margin-bottom: calc(64px - 0.16em);
   overflow: hidden;
 
   &-light {

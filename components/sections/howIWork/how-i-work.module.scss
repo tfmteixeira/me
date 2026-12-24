@@ -1,0 +1,193 @@
+// The un-animated state is the exploded still with every text readable: browsers without scroll timelines
+// and reduced motion get that. With them, the page comes apart and each layer has its turn.
+.section {
+  --w: min(33vw, 50svh);
+  --spread: calc(var(--w) * 0.21);
+  view-timeline-name: --how;
+  color: black;
+}
+
+.stage {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.columns {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 34rem);
+  align-items: center;
+  gap: 3vw;
+  width: min(100% - 6vw, 84rem);
+  margin: -2rem auto 0;
+}
+
+.view {
+  display: grid;
+  place-items: center;
+}
+
+.object {
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 480 / 300;
+  transform-style: preserve-3d;
+  transform: rotateX(57deg) rotateZ(-36deg);
+}
+
+.layer {
+  --lift: calc(((var(--n) - 1) / 2 - var(--i)) * var(--spread));
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(var(--lift));
+}
+
+.plane {
+  border-radius: calc(var(--w) * 0.034);
+  box-shadow: calc(var(--w) * -0.03) calc(var(--w) * 0.04) calc(var(--w) * 0.07) rgba(2, 13, 31, 0.2);
+
+  svg {
+    display: block;
+    width: 100%;
+  }
+}
+
+.list {
+  list-style: none;
+  display: grid;
+  gap: clamp(0.75rem, 2.2svh, 1.4rem);
+}
+
+.item {
+  h3 {
+    font-size: clamp(1.15rem, 2.6svh, 1.5rem);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  p {
+    margin-top: 0.25rem;
+    line-height: 1.4;
+  }
+
+  .tools {
+    font-size: 0.875rem;
+    color: rgba(0, 0, 0, 0.62);
+  }
+}
+
+@media (min-width: 900px) and (max-height: 720px) {
+  .columns {
+    margin-top: -4.5rem;
+  }
+
+  .item p {
+    margin-top: 0.1rem;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+}
+
+@media (max-width: 899px) {
+  .section {
+    --w: min(66vw, 24rem);
+    --spread: calc(var(--w) * 0.28);
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 0;
+    padding-bottom: 5rem;
+    gap: 2rem;
+  }
+
+  .view {
+    // the exploded stack is taller than the plane it is laid out as
+    height: calc(var(--w) * 1.62);
+    view-timeline-name: --stack;
+  }
+
+  .list {
+    gap: 1.75rem;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .layer {
+      animation-name: explode;
+      animation-timing-function: ease-in-out;
+      animation-fill-mode: both;
+      animation-timeline: --stack;
+      animation-range: entry 60% cover 50%;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (min-width: 900px) and (min-height: 560px) {
+    .section {
+      // closed up, so the sheet being read gets the room: the ones above it lift away
+      --spread: calc(var(--w) * 0.1);
+      height: 300vh;
+      height: 300svh;
+    }
+
+    .stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100svh;
+    }
+
+    .layer {
+      animation-timeline: --how;
+      animation-range: contain 0% contain 24%;
+    }
+
+    .object {
+      --rise: calc(var(--w) * 0.5);
+      top: calc(var(--rise) * 0.42);
+    }
+
+    // each layer and its text get their turn, top to bottom
+    .plane,
+    .item {
+      --from: calc(20% + var(--i) * 14%);
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --how;
+    }
+
+    // a sheet lifts when the turn of the one below starts; the last one stays
+    .layer:not(:last-child) .plane {
+      animation-name: lift;
+      animation-timing-function: ease-in-out;
+      animation-range: contain calc(var(--from) + 11%) contain calc(var(--from) + 20%);
+    }
+
+    .item {
+      animation-name: light;
+      animation-range: contain var(--from) contain calc(var(--from) + 7%);
+    }
+  }
+}
+
+@keyframes explode {
+  from {
+    transform: translateZ(calc(((var(--n) - 1) / 2 - var(--i)) * 2px));
+  }
+}
+
+@keyframes lift {
+  to {
+    transform: translateZ(var(--rise));
+  }
+}
+
+@keyframes light {
+  from {
+    opacity: 0.3;
+  }
+}

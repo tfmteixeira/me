@@ -1,5 +1,5 @@
 .section-wipes {
-  overflow: hidden;
+  overflow: clip; // hidden would stop the sticky Projects stage
   background: white;
 
   .panel {

@@ -12,7 +12,7 @@ export const TitleSection: FC<TitleSectionProps> = ({
   theme = "light",
 }) => {
   return (
-    <h1
+    <h2
       key={title}
       className={`${styles["title"]} ${styles[`title-${theme}`]}`}
     >
@@ -29,6 +29,6 @@ export const TitleSection: FC<TitleSectionProps> = ({
           ))}
         </span>
       </Scene>
-    </h1>
+    </h2>
   );
 };
