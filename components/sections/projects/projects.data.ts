@@ -17,7 +17,7 @@ export const PROJECTS: Project[] = [
     title: "Curricular Internship",
     description:
       "As part of my master's degree, I developed a POC for a project aimed at analyzing mobile network data.",
-    stack: "Javascript, CSS, Leaflet, Java, Python, GeoServer",
+    stack: "JavaScript, CSS, Leaflet, Java, Python, GeoServer",
     startDate: "2017-09",
     endDate: "2018-07",
     companyName: "Siemens",
@@ -27,8 +27,8 @@ export const PROJECTS: Project[] = [
   {
     title: "Vodafone TV",
     description:
-      "Developed web apps for TV box. Integrated in a cross-functional team",
-    stack: "Vue.js, TypeScript, Javascript, Sass, Docker, GIT",
+      "Developed web apps for TV boxes. Integrated in a cross-functional team.",
+    stack: "Vue.js, TypeScript, JavaScript, Sass, Docker, Git",
     startDate: "2018-08",
     endDate: "2019-09",
     companyName: "Wit Software",
@@ -39,7 +39,7 @@ export const PROJECTS: Project[] = [
     title: "Internal Management System",
     description:
       "System to manage the company's financial and resources processes. Integrated in a cross-functional team.",
-    stack: "Angular, Typescript, Sass, Java, Springboot, MongoDB, GIT",
+    stack: "Angular, TypeScript, Sass, Java, Spring Boot, MongoDB, Git",
     startDate: "2019-09",
     endDate: "2020-10",
     companyName: "Wit Software",
@@ -49,8 +49,8 @@ export const PROJECTS: Project[] = [
   {
     title: "M-Pesa",
     description:
-      "Develop the backoffice interface for a versatile financial platform targeting African markets. Cross-functional team using an Agile SAFE methodology.",
-    stack: "React, Typescript, Styled Components, Storybook, Jenkins, GIT",
+      "Developed the back office interface for a versatile financial platform targeting African markets. Cross-functional team using an Agile SAFe methodology.",
+    stack: "React, TypeScript, Styled Components, Storybook, Jenkins, Git",
     startDate: "2020-10",
     endDate: "2022-04",
     companyName: "Wit Software",
@@ -60,8 +60,8 @@ export const PROJECTS: Project[] = [
   {
     title: "Carlshop+",
     description:
-      "Develop a B2B e-commerce platform for local beer sellers, collaborating as one of three frontend developers in an Agile SCRUM team.",
-    stack: "React, Typescript, Sass, Jest, NextJS, AWS, GIT",
+      "Developed a B2B e-commerce platform for local beer sellers, collaborating as one of three frontend developers in an Agile Scrum team.",
+    stack: "React, TypeScript, Sass, Jest, Next.js, AWS, Git",
     startDate: "2022-04",
     endDate: "2024-11",
     companyName: "Carlsberg Group",
@@ -71,8 +71,8 @@ export const PROJECTS: Project[] = [
   {
     title: "BioSites - Squarespace",
     description:
-      "Develop one page website where you can bring together all of your social media profiles, and link to your content, socials, stores, services, blogs, newsletters, videos, music, and more... collaborating as one of four frontend developers in an Agile SCRUM team.",
-    stack: "React, Typescript, Less, Jest, SSR, Google Cloud, GIT",
+      "Developed a one-page website builder that brings together all of your social media profiles and links to your content, stores, newsletters, videos, music and more, collaborating as one of four frontend developers in an Agile Scrum team.",
+    stack: "React, TypeScript, Less, Jest, SSR, Google Cloud, Git",
     startDate: "2024-11",
     endDate: "2026-01",
     companyName: "Squarespace",
@@ -82,8 +82,8 @@ export const PROJECTS: Project[] = [
   {
     title: "Acuity - Squarespace",
     description:
-      "Develop client communications for Acuity Scheduling, Squarespace's online appointment booking product: email reminders and follow-ups, templates and SMS setup. Also moved older screens to the shared design system and fixed accessibility issues.",
-    stack: "React, Typescript, PHP, Less, Jest, Cypress, GIT",
+      "Developed client communications for Acuity Scheduling, Squarespace's online appointment booking product: email reminders and follow-ups, templates and SMS setup. Also moved older screens to the shared design system and fixed accessibility issues.",
+    stack: "React, TypeScript, PHP, Less, Jest, Cypress, Git",
     startDate: "2026-01",
     endDate: "2026-06",
     companyName: "Squarespace",
@@ -94,7 +94,7 @@ export const PROJECTS: Project[] = [
     title: "Websites - Squarespace",
     description:
       "Develop scheduling features for Squarespace's website platform, for the people who build the sites and for their visitors.",
-    stack: "React, Typescript, SWR, React Router, Jest, Testing Library, GIT",
+    stack: "React, TypeScript, SWR, React Router, Jest, Testing Library, Git",
     startDate: "2026-06",
     companyName: "Squarespace",
     companyLogo: "/assets/squarespace.png",

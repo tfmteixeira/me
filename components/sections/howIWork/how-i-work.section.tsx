@@ -34,7 +34,7 @@ const LAYERS: Layer[] = [
   {
     name: "Code",
     text: "Typed, simple and easy for the next person to change.",
-    tools: "Typescript, Javascript, NextJS, Node",
+    tools: "TypeScript, JavaScript, Next.js, Node",
     drawing: <CodeLayer />,
   },
   {

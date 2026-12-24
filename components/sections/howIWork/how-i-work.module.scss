@@ -20,8 +20,9 @@
   grid-template-columns: 1fr minmax(0, 34rem);
   align-items: center;
   gap: 3vw;
-  width: min(100% - 6vw, 84rem);
-  margin: -2rem auto 0;
+  width: 100%;
+  padding: 0 var(--gutter);
+  margin-top: -2rem;
 }
 
 .view {

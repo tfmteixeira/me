@@ -26,7 +26,7 @@
 .contacts {
   width: 100%;
   margin-top: clamp(0rem, 6vh, 4rem);
-  padding: 0 clamp(1.25rem, 4.5vw, 4.5rem);
+  padding: 0 var(--gutter);
   position: relative;
   z-index: 1;
 }
@@ -55,7 +55,7 @@
 .credit {
   width: 100%;
   margin-top: auto;
-  padding: 2rem clamp(1.25rem, 4.5vw, 4.5rem);
+  padding: 2rem var(--gutter);
   font-size: 0.875rem;
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.72);

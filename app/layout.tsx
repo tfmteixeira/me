@@ -7,7 +7,7 @@ const font = Montserrat({ subsets: ["latin"] });
 
 const title = "Tiago Teixeira, Senior Frontend Engineer";
 const description =
-  "I'm a Senior Frontend Engineer located in Aveiro, Portugal. I have a passion for creating beautiful and functional web applications.";
+  "Senior Frontend Engineer in Aveiro, Portugal. Since 2018 I've built TV apps, a back office for mobile money, an online shop and website tools at Squarespace.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

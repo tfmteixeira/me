@@ -1,5 +1,7 @@
 :root {
   color-scheme: light dark;
+  /* where every section starts its text */
+  --gutter: clamp(1.25rem, 4.5vw, 4.5rem);
   --foreground: black;
   --background: linear-gradient(transparent, white) rgb(214, 219, 220);
 }
