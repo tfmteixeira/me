@@ -33,7 +33,7 @@ export const AboutMeSection: FC = () => (
         </p>
       </div>
       <img
-        src="/assets/profile-photo.jpeg"
+        src="/assets/profile-photo.webp"
         alt="Tiago Teixeira"
         width={743}
         height={743}

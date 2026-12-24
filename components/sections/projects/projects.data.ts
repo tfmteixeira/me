@@ -21,7 +21,7 @@ export const PROJECTS: Project[] = [
     startDate: "2017-09",
     endDate: "2018-07",
     companyName: "Siemens",
-    companyLogo: "/assets/siemens.png",
+    companyLogo: "/assets/siemens.webp",
     color: "#007f7f",
   },
   {
@@ -32,7 +32,7 @@ export const PROJECTS: Project[] = [
     startDate: "2018-08",
     endDate: "2019-09",
     companyName: "Wit Software",
-    companyLogo: "/assets/wit.png",
+    companyLogo: "/assets/wit.webp",
     color: "#3f63e0",
   },
   {
@@ -43,7 +43,7 @@ export const PROJECTS: Project[] = [
     startDate: "2019-09",
     endDate: "2020-10",
     companyName: "Wit Software",
-    companyLogo: "/assets/wit.png",
+    companyLogo: "/assets/wit.webp",
     color: "#3f63e0",
   },
   {
@@ -54,7 +54,7 @@ export const PROJECTS: Project[] = [
     startDate: "2020-10",
     endDate: "2022-04",
     companyName: "Wit Software",
-    companyLogo: "/assets/wit.png",
+    companyLogo: "/assets/wit.webp",
     color: "#3f63e0",
   },
   {
@@ -65,7 +65,7 @@ export const PROJECTS: Project[] = [
     startDate: "2022-04",
     endDate: "2024-11",
     companyName: "Carlsberg Group",
-    companyLogo: "/assets/carlsberg.png",
+    companyLogo: "/assets/carlsberg.webp",
     color: "#0b7a4b",
   },
   {
@@ -76,7 +76,7 @@ export const PROJECTS: Project[] = [
     startDate: "2024-11",
     endDate: "2026-01",
     companyName: "Squarespace",
-    companyLogo: "/assets/squarespace.png",
+    companyLogo: "/assets/squarespace.webp",
     color: "#020d1f",
   },
   {
@@ -87,7 +87,7 @@ export const PROJECTS: Project[] = [
     startDate: "2026-01",
     endDate: "2026-06",
     companyName: "Squarespace",
-    companyLogo: "/assets/squarespace.png",
+    companyLogo: "/assets/squarespace.webp",
     color: "#020d1f",
   },
   {
@@ -97,7 +97,7 @@ export const PROJECTS: Project[] = [
     stack: "React, TypeScript, SWR, React Router, Jest, Testing Library, Git",
     startDate: "2026-06",
     companyName: "Squarespace",
-    companyLogo: "/assets/squarespace.png",
+    companyLogo: "/assets/squarespace.webp",
     color: "#020d1f",
   },
 ];

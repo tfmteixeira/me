@@ -18,7 +18,7 @@ export const InterfaceLayer = () => (
       <text x="232" y="126" fontSize="42" textAnchor="end">Frontend</text>
       <text x="248" y="126" fontSize="42">Engineer</text>
     </g>
-    <image href="/assets/memoji-mac.png" x="174" y="169" width="132" height="129" />
+    <image href="/assets/memoji-mac.webp" x="174" y="169" width="132" height="129" />
   </Frame>
 );
 

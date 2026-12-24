@@ -45,7 +45,7 @@ export const EducationSection: FC = () => {
             <div className={styles["text-with-footnote-container"]}>
               <p className={`${styles["middle-note"]} ${styles.at}`}>At:</p>
               <div className={styles["icon-text-container"]}>
-                <img src="/assets/ua.png" alt="" width={32} height={35} loading="lazy" />
+                <img src="/assets/ua.webp" alt="" width={32} height={35} loading="lazy" />
                 <p className={styles["text"]}>Universidade de Aveiro</p>
               </div>
             </div>

@@ -18,7 +18,7 @@ const PROFILE = {
     name: "Tiago Teixeira",
     jobTitle: "Senior Frontend Engineer",
     url: SITE_URL,
-    image: `${SITE_URL}/assets/profile-photo.jpeg`,
+    image: `${SITE_URL}/assets/profile-photo.webp`,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Aveiro",

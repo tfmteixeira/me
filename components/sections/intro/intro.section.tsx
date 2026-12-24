@@ -32,7 +32,7 @@ export const IntroSection: FC = () => {
         </h1>
       </div>
       <img
-        src="/assets/memoji-mac.png"
+        src="/assets/memoji-mac.webp"
         alt=""
         width={369}
         height={361}
