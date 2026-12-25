@@ -12,24 +12,19 @@ export const AboutMeSection: FC = () => (
     <div className={styles.columns}>
       <div className={styles.text}>
         <p className={styles.lead}>
-          Hi! 👋 I&apos;m Tiago Teixeira, a Senior Frontend Engineer in Aveiro,
-          Portugal.
+          I&apos;m a Frontend Developer located in Aveiro, Portugal.
         </p>
         <p>
-          Since 2018 I&apos;ve built very different things: apps for TV boxes, a
-          back office for mobile money in Africa, an online shop for beer
-          sellers, and now, at Squarespace, the tools people use to make their
-          websites.
+          I have a passion for creating beautiful and functional web
+          applications.
         </p>
         <p>
-          What stays the same is the care. I look after the small things in an
-          interface: the spacing, the motion, the cases nobody drew. I keep the
-          code simple and tested, so the next person can change it. And I use AI
-          agents to go faster without letting go of either.
+          Well organized, detail-oriented and a team player, I am always looking
+          for challenging opportunities to learn and grow.
         </p>
         <p>
-          Away from the screen it&apos;s sports, travel, and time with my son and
-          girlfriend.
+          Aside from work, I love sports, traveling and spending time with my
+          sons and girlfriend.
         </p>
       </div>
       <img
